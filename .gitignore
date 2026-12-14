@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Unused large raw JPEG backups in public (website uses optimized .webp in public/images/)
+public/*.jpeg
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

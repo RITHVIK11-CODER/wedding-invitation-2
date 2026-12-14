@@ -10,12 +10,7 @@ export const en = {
       "Danaveni's Wedding Invitation — Chi. Ajay Kumar Yadav weds Chi.la.sow. Nikhila on Sunday, 20 December 2026 at 03:45 AM IST, Venkateshwara Garden Function Hall, Keshavapatnam, Karimnagar.",
   },
 
-  nav: {
-    monogram: 'A & N',
-    couple: 'Couple',
-    muhurtham: 'Muhurtham',
-    venue: 'Venue',
-    family: 'Family',
+  accessibility: {
     skipToContent: 'Skip to wedding invitation',
   },
 
@@ -62,6 +57,17 @@ export const en = {
     brideLineageLabel: 'Parents',
     groomDetails: 'Youngest Son of Danaveni Ailavva – Rajaiah Yadav',
     brideDetails: 'Youngest Daughter of Sri. Pilli Ravi Yadav – Nagamani',
+  },
+
+  gallery: {
+    eyebrow: 'Cherished Moments',
+    title: 'Couple Gallery',
+    subtitle: 'Glimpses of Ajay & Nikhila as we step into a sacred lifelong bond.',
+    viewPhoto: 'View full-screen photo',
+    closeLightbox: 'Close photo viewer',
+    prevPhoto: 'Previous',
+    nextPhoto: 'Next',
+    heroPhotoCaption: 'Chi. Ajay Kumar Yadav & Chi.la.sow. Nikhila',
   },
 
   details: {

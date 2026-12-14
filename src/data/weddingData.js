@@ -74,6 +74,29 @@ export const WEDDING_DATA = {
     },
   },
 
+  photos: [
+    {
+      id: 'couple-1',
+      src: '/images/couple-photo-1.webp',
+      altEn:
+        'Ajay Kumar Yadav and Nikhila touching foreheads while wearing jasmine garlands and holding a wedding ring in henna-adorned hands',
+      altTe:
+        'మల్లెపూల దండలు ధరించి, గోరింటాకు చేతులలో ఉంగరం పట్టుకుని నుదుటికి నుదురు ఆనించిన అజయ్ కుమార్ యాదవ్ మరియు నిఖిల',
+      captionEn: 'Forever begins with your blessings',
+      captionTe: 'మీ ఆశీస్సులతో మా నూతన ప్రయాణం',
+    },
+    {
+      id: 'couple-2',
+      src: '/images/couple-photo-2.webp',
+      altEn:
+        'Monochrome silhouette portrait of Ajay Kumar Yadav and Nikhila facing each other in front of a glowing circular backdrop',
+      altTe:
+        'ప్రకాశవంతమైన వృత్తాకార కాంతి నేపథ్యంలో ఎదురెదురుగా నిల్చున్న అజయ్ కుమార్ యాదవ్ మరియు నిఖిల సిల్హౌట్ చిత్రం',
+      captionEn: 'Two hearts, one timeless promise',
+      captionTe: 'రెండు హృదయాల మధుర బంధం',
+    },
+  ],
+
   family: {
     en: {
       ancestors: 'With the blessings of (Late) Danaveni Ailayya – Pochavva',

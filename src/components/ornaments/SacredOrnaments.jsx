@@ -1,3 +1,5 @@
+import { motion } from 'motion/react'
+
 export function CornerFiligree({ position = 'top-left', className = '' }) {
   const rotationMap = {
     'top-left': 'rotate(0)',
@@ -41,7 +43,14 @@ export function CornerFiligree({ position = 'top-left', className = '' }) {
 
 export function FloralDivider({ className = '' }) {
   return (
-    <div className={`flex items-center justify-center gap-3 ${className}`} aria-hidden="true">
+    <motion.div
+      initial={{ opacity: 0, scaleX: 0.72 }}
+      whileInView={{ opacity: 1, scaleX: 1 }}
+      viewport={{ once: true, amount: 0.6 }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      className={`flex items-center justify-center gap-3 ${className}`}
+      aria-hidden="true"
+    >
       <span className="h-px w-16 sm:w-24 bg-gradient-to-r from-transparent to-[#C59B38]/75" />
       <svg viewBox="0 0 48 24" className="h-5 w-10 text-[#C59B38]">
         <path
@@ -59,7 +68,7 @@ export function FloralDivider({ className = '' }) {
         <circle cx="41" cy="12" r="1.5" fill="currentColor" opacity="0.65" />
       </svg>
       <span className="h-px w-16 sm:w-24 bg-gradient-to-l from-transparent to-[#C59B38]/75" />
-    </div>
+    </motion.div>
   )
 }
 

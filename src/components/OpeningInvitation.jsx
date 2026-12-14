@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+import { motion } from 'motion/react'
 import { Languages, Sparkles } from 'lucide-react'
 import { WEDDING_DATA } from '../data/weddingData.js'
 import { useLanguage } from '../hooks/useLanguage.js'
@@ -6,13 +7,11 @@ import { CornerFiligree, FloralDivider, SacredKalashCrest } from './ornaments/Sa
 
 export function OpeningInvitation({ onClose }) {
   const { lang, toggleLanguage, t } = useLanguage()
-  const [isLeaving, setIsLeaving] = useState(false)
 
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
-        setIsLeaving(true)
-        window.setTimeout(onClose, 380)
+        onClose()
       }
     }
 
@@ -20,31 +19,32 @@ export function OpeningInvitation({ onClose }) {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [onClose])
 
-  const handleOpen = () => {
-    if (isLeaving) return
-    setIsLeaving(true)
-    window.setTimeout(onClose, 520)
-  }
-
   const blessings =
     lang === 'te' ? WEDDING_DATA.sacredTexts.blessingsTe : WEDDING_DATA.sacredTexts.blessingsEn
 
   return (
-    <div
+    <motion.div
+      key="opening-invitation"
       role="dialog"
       aria-modal="true"
       aria-labelledby="opening-invitation-title"
-      className={`fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#3B0814]/92 px-4 py-6 backdrop-blur-sm transition-all duration-500 ${
-        isLeaving ? 'pointer-events-none scale-105 opacity-0' : 'opacity-100'
-      }`}
+      initial={{ opacity: 1 }}
+      exit={{ opacity: 0, scale: 1.03 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#3B0814]/92 px-4 py-6 backdrop-blur-sm"
     >
       {/* Subtle radial glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(229,198,120,0.18)_0%,transparent_65%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(229,198,120,0.2)_0%,transparent_65%)]"
       />
 
-      <div className="patrika-card relative mx-auto w-full max-w-xl rounded-2xl p-3 sm:p-4 animate-fade-in-up">
+      <motion.div
+        initial={{ opacity: 0, y: 24, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        className="patrika-card relative mx-auto my-auto w-full max-w-xl rounded-2xl p-3 sm:p-4"
+      >
         <div className="patrika-inner-frame relative rounded-xl px-5 py-8 text-center sm:px-10 sm:py-10">
           <CornerFiligree position="top-left" className="absolute left-1.5 top-1.5" />
           <CornerFiligree position="top-right" className="absolute right-1.5 top-1.5" />
@@ -117,28 +117,30 @@ export function OpeningInvitation({ onClose }) {
           </p>
 
           <div className="mt-7 flex flex-col items-center gap-3">
-            <button
+            <motion.button
               type="button"
-              onClick={handleOpen}
-              className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-[#E5C678] bg-gradient-to-r from-[#6B1224] via-[#81172D] to-[#6B1224] px-7 py-3.5 text-sm font-semibold tracking-wide text-[#FBF7EE] shadow-lg transition-all hover:scale-[1.02] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B38] sm:text-base"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={onClose}
+              className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-[#E5C678] bg-gradient-to-r from-[#6B1224] via-[#81172D] to-[#6B1224] px-7 py-3.5 text-sm font-semibold tracking-wide text-[#FBF7EE] shadow-lg transition-shadow hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B38] sm:text-base"
             >
               <Sparkles
                 className="h-4 w-4 text-[#E5C678] transition-transform group-hover:rotate-12"
                 aria-hidden="true"
               />
               <span className={lang === 'te' ? 'font-telugu' : ''}>{t.opening.openButton}</span>
-            </button>
+            </motion.button>
 
             <button
               type="button"
-              onClick={handleOpen}
+              onClick={onClose}
               className="cursor-pointer text-xs font-medium text-[#7B5A56] underline decoration-[#C59B38]/60 underline-offset-4 transition-colors hover:text-[#6B1224]"
             >
               {t.opening.skipButton}
             </button>
           </div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   )
 }

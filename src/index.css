@@ -91,6 +91,45 @@
   animation: fadeInUp 0.7s ease-out both;
 }
 
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.58;
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, 40px), 108vh, 0) rotate(var(--petal-spin, 260deg));
+    opacity: 0;
+  }
+}
+
+@keyframes golden-mote {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0.16;
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.2);
+    opacity: 0.56;
+  }
+}
+
+.animate-petal-fall {
+  animation: petal-fall var(--petal-duration, 14s) linear var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-golden-mote {
+  animation: golden-mote var(--mote-duration, 6s) ease-in-out var(--mote-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -98,5 +137,9 @@
   .animate-gentle-float,
   .animate-fade-in-up {
     animation: none !important;
+  }
+  .animate-petal-fall,
+  .animate-golden-mote {
+    display: none !important;
   }
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion } from 'motion/react'
 import { CalendarDays, CalendarPlus, Check, Clock, Download, Sparkles, Star, Utensils } from 'lucide-react'
 import { WEDDING_DATA } from '../data/weddingData.js'
 import { useLanguage } from '../hooks/useLanguage.js'
@@ -43,9 +44,15 @@ export function WeddingDetailsSection() {
   }
 
   return (
-    <section id="muhurtham" className="scroll-mt-20 px-4 py-12 sm:px-6 sm:py-16">
+    <section id="muhurtham" className="scroll-mt-6 px-4 py-12 sm:px-6 sm:py-16">
       <div className="mx-auto max-w-4xl">
-        <div className="text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7 }}
+          className="text-center"
+        >
           <p
             className={`text-xs font-semibold uppercase tracking-[0.22em] text-[#946D1C] ${
               lang === 'te' ? 'font-telugu normal-case tracking-normal text-sm' : ''
@@ -68,9 +75,15 @@ export function WeddingDetailsSection() {
             {t.details.subtitle}
           </p>
           <FloralDivider className="mt-4" />
-        </div>
+        </motion.div>
 
-        <div className="patrika-card relative mt-10 rounded-2xl p-2.5 sm:p-4">
+        <motion.div
+          initial={{ opacity: 0, y: 26 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.75 }}
+          className="patrika-card relative mt-10 rounded-2xl p-2.5 sm:p-4"
+        >
           <div className="patrika-inner-frame relative rounded-xl px-5 py-8 sm:px-10 sm:py-10">
             <CornerFiligree position="top-left" className="absolute left-1.5 top-1.5 opacity-80" />
             <CornerFiligree position="top-right" className="absolute right-1.5 top-1.5 opacity-80" />
@@ -184,7 +197,7 @@ export function WeddingDetailsSection() {
               </p>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   )

@@ -1,3 +1,7 @@
+import { useEffect, useRef } from 'react'
+import { motion } from 'motion/react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Calendar, MapPin } from 'lucide-react'
 import { WEDDING_DATA } from '../data/weddingData.js'
 import { useCountdown } from '../hooks/useCountdown.js'
@@ -9,6 +13,8 @@ import {
   SacredKalashCrest,
 } from './ornaments/SacredOrnaments.jsx'
 
+gsap.registerPlugin(ScrollTrigger)
+
 function padTwo(num) {
   return String(num).padStart(2, '0')
 }
@@ -16,6 +22,31 @@ function padTwo(num) {
 export function HeroSection() {
   const { lang, t } = useLanguage()
   const countdown = useCountdown(WEDDING_DATA.isoStart)
+  const sectionRef = useRef(null)
+  const auraRef = useRef(null)
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion || !sectionRef.current || !auraRef.current) {
+      return undefined
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.to(auraRef.current, {
+        y: 60,
+        scale: 1.06,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
 
   const blessings =
     lang === 'te' ? WEDDING_DATA.sacredTexts.blessingsTe : WEDDING_DATA.sacredTexts.blessingsEn
@@ -23,6 +54,7 @@ export function HeroSection() {
   const bride = WEDDING_DATA.couple.bride[lang]
   const groomAlt = WEDDING_DATA.couple.groom[lang === 'en' ? 'te' : 'en']
   const brideAlt = WEDDING_DATA.couple.bride[lang === 'en' ? 'te' : 'en']
+  const heroPhoto = WEDDING_DATA.photos[0]
 
   const countdownItems = [
     { key: 'days', value: padTwo(countdown.days), label: t.hero.countdownUnits.days },
@@ -32,9 +64,24 @@ export function HeroSection() {
   ]
 
   return (
-    <section id="top" className="relative px-4 pb-12 pt-6 sm:px-6 sm:pb-16 sm:pt-10">
-      <div className="mx-auto max-w-4xl">
-        <div className="patrika-card relative overflow-hidden rounded-2xl p-3 sm:p-5 animate-fade-in-up">
+    <section
+      id="top"
+      ref={sectionRef}
+      className="relative overflow-hidden px-4 pb-12 pt-14 sm:px-6 sm:pb-16 sm:pt-12"
+    >
+      {/* Subtle Parallax Golden Ambient Glow */}
+      <div
+        ref={auraRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 35%, rgba(197, 155, 56, 0.2) 0%, rgba(107, 18, 36, 0.04) 44%, transparent 74%)',
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-4xl">
+        <div className="patrika-card relative overflow-hidden rounded-2xl p-3 sm:p-5">
           {/* Traditional Mango Leaf Toranam along top */}
           <div className="-mx-3 -mt-3 mb-3 sm:-mx-5 sm:-mt-5 sm:mb-4">
             <MangoToranamBorder />
@@ -47,7 +94,10 @@ export function HeroSection() {
             <CornerFiligree position="bottom-right" className="absolute bottom-1.5 right-1.5" />
 
             {/* Top Sacred Blessings */}
-            <div
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
               className={`flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs font-semibold tracking-wide text-[#7A2030] sm:text-sm ${
                 lang === 'te' ? 'font-telugu' : 'font-editorial italic'
               }`}
@@ -55,38 +105,58 @@ export function HeroSection() {
               {blessings.map((item) => (
                 <span key={item}>{item}</span>
               ))}
-            </div>
+            </motion.div>
 
-            <SacredKalashCrest className="mx-auto mt-4 h-20 w-28 animate-gentle-float sm:h-24 sm:w-32" />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.65, delay: 0.06 }}
+            >
+              <SacredKalashCrest className="mx-auto mt-4 h-20 w-28 animate-gentle-float sm:h-24 sm:w-32" />
+            </motion.div>
 
-            <p
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.1 }}
               className={`mt-2 text-sm font-semibold tracking-wider text-[#8A1C33] sm:text-base ${
                 lang === 'te' ? 'font-telugu' : 'font-display uppercase'
               }`}
             >
               {t.hero.familyBanner}
-            </p>
+            </motion.p>
 
-            <p
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.14 }}
               className={`mt-1.5 text-xs text-[#6B4A48] sm:text-sm ${
                 lang === 'te' ? 'font-telugu' : 'italic'
               }`}
             >
               {t.hero.ancestralNote}
-            </p>
+            </motion.p>
 
             <FloralDivider className="my-5" />
 
-            <p
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.18 }}
               className={`mx-auto max-w-xl text-sm leading-relaxed text-[#573837] sm:text-base ${
                 lang === 'te' ? 'font-telugu leading-loose' : 'font-editorial text-lg sm:text-xl italic'
               }`}
             >
               {t.hero.solicitLine}
-            </p>
+            </motion.p>
 
             {/* Couple Names Hero Display */}
-            <div className="mt-7 space-y-3">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.22 }}
+              className="mt-7 space-y-3"
+            >
               <div>
                 <p
                   className={`text-xs font-medium text-[#8C621B] sm:text-sm ${
@@ -154,10 +224,43 @@ export function HeroSection() {
                     : `(${bride.relation} ${bride.parents})`}
                 </p>
               </div>
-            </div>
+            </motion.div>
+
+            {/* Main Couple Portrait Frame */}
+            {heroPhoto && (
+              <motion.figure
+                initial={{ opacity: 0, y: 22, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.85, delay: 0.3 }}
+                className="mx-auto mt-8 max-w-xl"
+              >
+                <div className="relative overflow-hidden rounded-2xl border-2 border-[#C59B38]/75 bg-[#2B0812] p-1.5 shadow-[0_18px_42px_-16px_rgba(75,10,24,0.38)]">
+                  <div className="overflow-hidden rounded-xl">
+                    <img
+                      src={heroPhoto.src}
+                      alt={lang === 'te' ? heroPhoto.altTe : heroPhoto.altEn}
+                      decoding="async"
+                      className="h-64 w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02] sm:h-80"
+                    />
+                  </div>
+                </div>
+                <figcaption
+                  className={`mt-2.5 text-xs text-[#6B4A48] sm:text-sm ${
+                    lang === 'te' ? 'font-telugu' : 'font-editorial text-base italic'
+                  }`}
+                >
+                  {t.gallery.heroPhotoCaption}
+                </figcaption>
+              </motion.figure>
+            )}
 
             {/* Wedding Date & Muhurtham Summary Pill */}
-            <div className="mt-8 inline-flex flex-col items-center gap-1 rounded-2xl border border-[#C59B38]/65 bg-gradient-to-b from-[#FFFDF8] to-[#F4E7CC] px-6 py-3.5 shadow-sm sm:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.36 }}
+              className="mt-7 inline-flex flex-col items-center gap-1 rounded-2xl border border-[#C59B38]/65 bg-gradient-to-b from-[#FFFDF8] to-[#F4E7CC] px-6 py-3.5 shadow-sm sm:px-8"
+            >
               <span
                 className={`text-sm font-bold text-[#6B1224] sm:text-base ${
                   lang === 'te' ? 'font-telugu' : 'font-display tracking-wide'
@@ -172,7 +275,7 @@ export function HeroSection() {
               >
                 {t.hero.timeBadge}
               </span>
-            </div>
+            </motion.div>
 
             {/* Countdown */}
             <div className="mt-8">
@@ -189,9 +292,13 @@ export function HeroSection() {
                   aria-live="polite"
                   className="mx-auto mt-3 grid max-w-lg grid-cols-4 gap-2 sm:gap-4"
                 >
-                  {countdownItems.map((item) => (
-                    <div
+                  {countdownItems.map((item, idx) => (
+                    <motion.div
                       key={item.key}
+                      initial={{ opacity: 0, y: 18 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.25 }}
+                      transition={{ duration: 0.5, delay: idx * 0.08 }}
                       className="rounded-xl border border-[#C59B38]/55 bg-white/85 px-2 py-3 shadow-sm sm:px-4 sm:py-4"
                     >
                       <div className="font-display text-2xl font-bold tabular-nums text-[#6B1224] sm:text-3xl">
@@ -204,7 +311,7 @@ export function HeroSection() {
                       >
                         {item.label}
                       </div>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               ) : (
@@ -221,7 +328,12 @@ export function HeroSection() {
             </div>
 
             {/* Primary Hero CTAs */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.44 }}
+              className="mt-8 flex flex-wrap items-center justify-center gap-3"
+            >
               <a
                 href="#muhurtham"
                 className="inline-flex items-center gap-2 rounded-full bg-[#6B1224] px-6 py-3 text-sm font-semibold text-[#FBF7EE] shadow-md transition-all hover:bg-[#530C1B] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6B1224]"
@@ -237,7 +349,7 @@ export function HeroSection() {
                 <MapPin className="h-4 w-4 text-[#946D1C]" aria-hidden="true" />
                 <span className={lang === 'te' ? 'font-telugu' : ''}>{t.hero.ctaDirections}</span>
               </a>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>
